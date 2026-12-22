@@ -9,5 +9,5 @@ export default defineConfig({
   use: { baseURL: live ?? 'http://localhost:4321/versalo/', viewport: { width: 390, height: 844 } },
   webServer: live
     ? undefined
-    : { command: 'npm run build && npm run preview', url: 'http://localhost:4321/versalo/', reuseExistingServer: true },
+    : { command: 'npm run build && npm run preview -- --ignore-lock', url: 'http://localhost:4321/versalo/', reuseExistingServer: true },
 });

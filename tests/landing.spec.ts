@@ -67,6 +67,28 @@ test('valid signup shows success, no reload, one exact event', async ({ page }) 
   expect(await overflow(page)).toBeLessThanOrEqual(0);
 });
 
+const repeats: Record<string, (page: Page) => Promise<unknown>> = {
+  'double click': (page) => page.getByRole('button', { name: 'Sign up' }).dblclick(),
+  'ten clicks at once': (page) =>
+    page.getByRole('button', { name: 'Sign up' }).evaluate((button: HTMLButtonElement) => {
+      for (let i = 0; i < 10; i++) button.click();
+    }),
+  'five submits at once': (page) =>
+    page.locator('#signup-form').evaluate((form: HTMLFormElement) => {
+      for (let i = 0; i < 5; i++) form.requestSubmit();
+    }),
+};
+
+for (const [label, submit] of Object.entries(repeats)) {
+  test(`${label} sends one event`, async ({ page }) => {
+    await page.getByLabel('Name').fill('Ana');
+    await page.getByLabel('Email').fill('ana@store.com');
+    await submit(page);
+    await expect(page.locator('#signup-success')).toBeVisible();
+    expect(await leads(page)).toEqual([{ event: 'generate_lead', plan: 'starter' }]);
+  });
+}
+
 for (const width of [320, 390, 768, 1280]) {
   test(`no sideways scroll at ${width}px, in any demo language`, async ({ page }) => {
     await page.setViewportSize({ width, height: 844 });
