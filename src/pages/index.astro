@@ -1,0 +1,170 @@
+---
+import '../styles/global.css';
+
+const title = 'Versalo: sell your Shopify store in 30 languages';
+const description =
+  'Versalo translates your Shopify store into 30 languages in one click. Starter plan, $19/month.';
+const home = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
+const canonical = new URL(home, Astro.site).href;
+const ogImage = new URL(`${home}og.png`, Astro.site).href;
+
+const demo = [
+  { lang: 'en', label: 'English', dir: 'ltr', title: 'Stoneware mug', text: 'Hand-glazed. Holds 350 ml.', cta: 'Add to cart' },
+  { lang: 'fr', label: 'Français', dir: 'ltr', title: 'Tasse en grès', text: 'Émaillée à la main. Contenance 350 ml.', cta: 'Ajouter au panier' },
+  { lang: 'de', label: 'Deutsch', dir: 'ltr', title: 'Steinzeugbecher', text: 'Von Hand glasiert. Fasst 350 ml.', cta: 'In den Warenkorb' },
+  { lang: 'es', label: 'Español', dir: 'ltr', title: 'Taza de gres', text: 'Esmaltada a mano. Capacidad de 350 ml.', cta: 'Añadir al carrito' },
+  { lang: 'ja', label: '日本語', dir: 'ltr', title: '陶器のマグカップ', text: '手作業の釉薬仕上げ。容量350ml。', cta: 'カートに追加' },
+  { lang: 'ar', label: 'العربية', dir: 'rtl', title: 'كوب من الخزف', text: 'مزجّج يدويًا. السعة 350 مل.', cta: 'أضف إلى السلة' },
+];
+const first = demo[1];
+
+const benefits = [
+  {
+    title: 'One click covers the whole store',
+    text: 'Products, collections, menus and checkout buttons are translated together. No spreadsheets to export and no theme code to touch.',
+  },
+  {
+    title: 'Shoppers understand what they’re buying',
+    text: 'Sizes, materials and return terms appear in the language your customer reads, so fewer questions stand between them and the order.',
+  },
+  {
+    title: 'You keep the final word',
+    text: 'Change any translation by hand. Keep brand and product names exactly as you wrote them, in every language.',
+  },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Versalo" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Versalo. Sell in 30 languages by Friday" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#cfe4fb" />
+    <link rel="icon" type="image/svg+xml" href={`${home}favicon.svg`} />
+    <script is:inline>window.dataLayer = window.dataLayer || [];</script>
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap bar">
+        <a class="logo" href={home}>Versalo</a>
+        <a class="bar-link" href="#pricing">Pricing</a>
+      </div>
+    </header>
+
+    <main>
+      <div class="top">
+      <section class="wrap hero">
+        <div class="hero-copy">
+          <h1>Sell in 30 languages by Friday</h1>
+          <p class="lead">Versalo translates your whole Shopify store in one click, so customers abroad can shop in the language they speak at home.</p>
+          <a class="button" href="#signup">Get Starter</a>
+        </div>
+
+        <div class="demo">
+          <article class="product" id="demo-card" lang={first.lang} dir={first.dir}>
+            <svg viewBox="0 0 320 190" aria-hidden="true">
+              <rect width="320" height="190" fill="#f2683c" />
+              <ellipse cx="158" cy="160" rx="82" ry="9" fill="#c94a22" />
+              <path d="M203 70h15a27 27 0 0 1 0 54h-17" fill="none" stroke="#fff3df" stroke-width="13" />
+              <path d="M106 46h102v84a28 28 0 0 1-28 28h-46a28 28 0 0 1-28-28z" fill="#fff3df" />
+              <path d="M106 46h102v38c-14 14-24-5-38 6s-24 6-34-3-20 7-30 0z" fill="#0b1b3b" />
+              <ellipse cx="157" cy="46" rx="51" ry="8" fill="#24396b" />
+            </svg>
+            <div class="product-body">
+              <p class="product-title" data-slot="title">{first.title}</p>
+              <p data-slot="text">{first.text}</p>
+              <p class="product-cta" data-slot="cta">{first.cta}</p>
+            </div>
+          </article>
+          <div class="langs" role="group" aria-label="Preview the sample product in another language">
+            {demo.map((d) => (
+              <button
+                type="button"
+                lang={d.lang}
+                data-lang={d.lang}
+                data-dir={d.dir}
+                data-title={d.title}
+                data-text={d.text}
+                data-cta={d.cta}
+                aria-pressed={d === first ? 'true' : 'false'}
+              >{d.label}</button>
+            ))}
+          </div>
+        </div>
+      </section>
+      </div>
+
+      <section class="wrap benefits" aria-labelledby="benefits-title">
+        <h2 id="benefits-title">Your store, ready for customers abroad</h2>
+        <div class="benefit-list">
+          {benefits.map((b) => (
+            <article class="benefit">
+              <h3>{b.title}</h3>
+              <p>{b.text}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="buy">
+        <div class="wrap buy-grid">
+          <div class="pricing" id="pricing">
+            <h2>One plan to start with</h2>
+            <article class="price-card">
+              <h3>Starter</h3>
+              <p class="price"><strong>$19</strong>/month</p>
+              <ul>
+                <li>All 30 languages</li>
+                <li>One Shopify store</li>
+                <li>Edit any translation by hand</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="signup" id="signup">
+            <h2>Sign up for Starter</h2>
+            <form id="signup-form" method="post" novalidate>
+              <div class="field">
+                <label for="name">Name</label>
+                <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error" />
+                <p class="error" id="name-error" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error" />
+                <p class="error" id="email-error" aria-live="polite"></p>
+              </div>
+              <button class="button" type="submit">Sign up</button>
+            </form>
+            <div id="signup-success" class="success" role="status" tabindex="-1" hidden>
+              <p class="success-title">You’re signed up for Starter</p>
+              <p>Thanks for joining Versalo. Time to pick your first language.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="wrap">
+      <p>Versalo is a fictional product. This demo form doesn’t send or store your details.</p>
+    </footer>
+
+    <script>
+      import '../scripts/signup';
+      import '../scripts/storefront';
+    </script>
+  </body>
+</html>
